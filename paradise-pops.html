@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paradise Pops — Luxury Welcome Drinks · West Yorkshire</title>
+  <meta name="description" content="Fresh fruit lemonades and artisan ice lollies served at your wedding. Paradise Pops is West Yorkshire's luxury welcome drinks experience." />
+  <meta property="og:title" content="Paradise Pops — Luxury Welcome Drinks · West Yorkshire" />
+  <meta property="og:description" content="Fresh fruit lemonades and artisan ice lollies served at your wedding. Paradise Pops is West Yorkshire's luxury welcome drinks experience." />
+  <meta property="og:image" content="hero-drink-amber.jpg" />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,400;1,700&family=DM+Sans:wght@400;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ─── TOKENS ─────────────────────────────────────────── */
+    :root {
+      --orange:  #FF6B35;
+      --pink:    #FF3D7F;
+      --teal:    #00B4A6;
+      --yellow:  #FFE066;
+      --white:   #FFFFFF;
+      --black:   #1A1A1A;
+      --body:    #555555;
+      --muted:   #888888;
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body:    'DM Sans', system-ui, sans-serif;
+      --radius-card: 16px;
+      --radius-pill: 999px;
+      --radius-img:  20px;
+      --pad-h: clamp(20px, 5vw, 80px);
+      --pad-v: clamp(72px, 9vw, 112px);
+      --max-w: 1200px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; font-size: 16px; -webkit-text-size-adjust: 100%; }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--black);
+      background: var(--white);
+      overflow-x: hidden;
+    }
+
+    img { display: block; max-width: 100%; }
+    a   { color: inherit; text-decoration: none; }
+
+    /* ─── SKIP LINK ──────────────────────────────────────── */
+    .skip-link {
+      position: absolute; top: -40px; left: 0;
+      background: var(--black); color: var(--white);
+      padding: 8px 16px; font-family: var(--font-body); font-size: 14px;
+      z-index: 9999; transition: top 0.2s;
+    }
+    .skip-link:focus { top: 0; }
+
+    /* ─── SCROLL REVEAL ──────────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.4s ease-out, transform 0.4s ease-out;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    .stagger > * {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.4s ease-out, transform 0.4s ease-out;
+    }
+    .stagger.visible > *:nth-child(1) { transition-delay:   0ms; }
+    .stagger.visible > *:nth-child(2) { transition-delay:  80ms; }
+    .stagger.visible > *:nth-child(3) { transition-delay: 160ms; }
+    .stagger.visible > *:nth-child(4) { transition-delay: 240ms; }
+    .stagger.visible > *:nth-child(5) { transition-delay: 320ms; }
+    .stagger.visible > * { opacity: 1; transform: translateY(0); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal, .stagger > *, .hero-emoji { opacity: 1; transform: none; animation: none; transition: none; }
+    }
+
+    /* ─── IMAGES ─────────────────────────────────────────── */
+    .photo {
+      display: block; width: 100%; height: 100%;
+      object-fit: cover; object-position: center;
+    }
+    .photo-top { object-position: center top; }
+
+    .ratio-4-5  { aspect-ratio: 4/5;  overflow: hidden; }
+    .ratio-16-9 { aspect-ratio: 16/9; overflow: hidden; }
+    .ratio-1-1  { aspect-ratio: 1/1;  overflow: hidden; }
+    .ratio-2-3  { aspect-ratio: 2/3;  overflow: hidden; }
+
+    /* ─── SHARED ─────────────────────────────────────────── */
+    .container { max-width: var(--max-w); margin: 0 auto; padding: 0 var(--pad-h); }
+
+    .label-tag {
+      display: inline-block;
+      font-family: var(--font-body); font-size: 11px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.18em;
+      color: var(--orange); margin-bottom: 16px;
+    }
+
+    /* ─── BUTTONS ────────────────────────────────────────── */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      font-family: var(--font-body); font-weight: 700; font-size: 16px;
+      border-radius: var(--radius-pill); padding: 16px 40px;
+      cursor: pointer; border: none;
+      transition: background 0.2s, color 0.2s, transform 0.15s, box-shadow 0.2s;
+      min-height: 52px; touch-action: manipulation; text-decoration: none;
+    }
+    .btn:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+
+    .btn-light  { background: var(--white); color: var(--orange); }
+    .btn-light:hover  { background: var(--yellow); color: var(--black); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(0,0,0,0.15); }
+
+    .btn-dark   { background: var(--black); color: var(--white); padding: 16px 48px; }
+    .btn-dark:hover   { background: #333; transform: translateY(-1px); box-shadow: 0 6px 20px rgba(0,0,0,0.25); }
+
+    .btn-whatsapp { background: #25D366; color: var(--white); }
+    .btn-whatsapp:hover { background: #1ebe5d; transform: translateY(-1px); box-shadow: 0 6px 20px rgba(37,211,102,0.35); }
+
+
+    /* ═══════════════════════════════════════════════════════
+       HERO
+    ═══════════════════════════════════════════════════════ */
+    #hero {
+      background: var(--orange);
+      min-height: 100dvh;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 72px var(--pad-h) 80px;
+      text-align: center;
+    }
+
+    /* ── Falling emoji rain ─────────────────────────────── */
+    .hero-emoji {
+      position: absolute;
+      top: 0;
+      user-select: none;
+      pointer-events: none;
+      z-index: 0;
+      line-height: 1;
+      opacity: 0;
+      animation: fall var(--dur, 14s) linear infinite var(--delay, 0s);
+    }
+
+    @keyframes fall {
+      0%   { transform: translateY(-60px) rotate(0deg);   opacity: 0; }
+      4%   { opacity: 0.9; }
+      94%  { opacity: 0.9; }
+      100% { transform: translateY(110vh) rotate(var(--spin, 280deg)); opacity: 0; }
+    }
+
+    /* Each emoji: left position, size, speed, delay, spin */
+    .ef-01 { left:  2%; font-size: 32px; --dur: 13s; --delay: -2s;  --spin: 240deg; }
+    .ef-02 { left:  7%; font-size: 26px; --dur: 17s; --delay: -7s;  --spin: 180deg; }
+    .ef-03 { left: 13%; font-size: 38px; --dur: 11s; --delay: -4s;  --spin: 320deg; }
+    .ef-04 { left: 19%; font-size: 28px; --dur: 15s; --delay: -11s; --spin: 200deg; }
+    .ef-05 { left: 25%; font-size: 34px; --dur: 19s; --delay: -1s;  --spin: 360deg; }
+    .ef-06 { left: 31%; font-size: 24px; --dur: 12s; --delay: -8s;  --spin: 150deg; }
+    .ef-07 { left: 37%; font-size: 40px; --dur: 16s; --delay: -5s;  --spin: 270deg; }
+    .ef-08 { left: 43%; font-size: 28px; --dur: 14s; --delay: -13s; --spin: 220deg; }
+    .ef-09 { left: 49%; font-size: 36px; --dur: 18s; --delay: -3s;  --spin: 300deg; }
+    .ef-10 { left: 55%; font-size: 26px; --dur: 13s; --delay: -9s;  --spin: 160deg; }
+    .ef-11 { left: 61%; font-size: 32px; --dur: 20s; --delay: -6s;  --spin: 340deg; }
+    .ef-12 { left: 67%; font-size: 30px; --dur: 11s; --delay: -14s; --spin: 190deg; }
+    .ef-13 { left: 73%; font-size: 38px; --dur: 15s; --delay: -2s;  --spin: 260deg; }
+    .ef-14 { left: 79%; font-size: 24px; --dur: 17s; --delay: -10s; --spin: 140deg; }
+    .ef-15 { left: 85%; font-size: 34px; --dur: 12s; --delay: -5s;  --spin: 310deg; }
+    .ef-16 { left: 91%; font-size: 28px; --dur: 19s; --delay: -8s;  --spin: 230deg; }
+    .ef-17 { left: 96%; font-size: 36px; --dur: 14s; --delay: -3s;  --spin: 280deg; }
+    /* Second pass — fills gaps, offset timings */
+    .ef-18 { left:  5%; font-size: 22px; --dur: 16s; --delay: -12s; --spin: 200deg; }
+    .ef-19 { left: 22%; font-size: 30px; --dur: 18s; --delay: -15s; --spin: 170deg; }
+    .ef-20 { left: 46%; font-size: 24px; --dur: 13s; --delay: -7s;  --spin: 350deg; }
+    .ef-21 { left: 70%; font-size: 28px; --dur: 15s; --delay: -11s; --spin: 220deg; }
+    .ef-22 { left: 88%; font-size: 32px; --dur: 20s; --delay: -4s;  --spin: 290deg; }
+
+    /* Hero content sits above the emoji rain */
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+      width: 100%;
+      max-width: 420px;
+    }
+
+    .hero-wordmark { line-height: 1; margin-bottom: 4px; }
+    .hero-wordmark .paradise {
+      display: block;
+      font-family: var(--font-display); font-style: italic; font-weight: 400;
+      font-size: clamp(52px, 13vw, 72px);
+      color: var(--white); letter-spacing: 0.04em;
+    }
+    .hero-wordmark .pops {
+      display: block;
+      font-family: var(--font-body); font-weight: 700;
+      font-size: clamp(52px, 13vw, 72px);
+      color: var(--yellow); letter-spacing: 0.22em;
+    }
+
+    .hero-subtitle {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: clamp(20px, 4vw, 26px);
+      color: var(--yellow);
+      letter-spacing: 0.02em;
+      line-height: 1.3;
+    }
+
+    .hero-tagline {
+      font-family: var(--font-body); font-size: 16px;
+      color: rgba(255,255,255,0.75); line-height: 1.6; max-width: 340px;
+    }
+
+    /* Mobile: image is full-width below tagline, no fixed aspect ratio */
+    .hero-img-mobile {
+      width: 100%;
+      max-width: 300px;
+      border-radius: var(--radius-img);
+      overflow: hidden;
+    }
+    .hero-img-mobile img {
+      width: 100%; height: auto;
+      display: block;
+      border-radius: var(--radius-img);
+    }
+
+    /* Desktop image panel — hidden on mobile */
+    .hero-img-desktop { display: none; }
+
+    .hero-cta-row {
+      display: flex; flex-direction: column; align-items: center;
+      gap: 12px; width: 100%;
+    }
+    .hero-cta-row .btn { width: 100%; max-width: 280px; }
+
+    .scroll-indicator {
+      position: absolute; bottom: 24px; left: 50%;
+      transform: translateX(-50%);
+      animation: scroll-bounce 2.2s ease-in-out infinite;
+      opacity: 0.55; z-index: 2;
+    }
+    .scroll-indicator svg { width: 22px; height: 22px; }
+    @keyframes scroll-bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50%       { transform: translateX(-50%) translateY(7px); }
+    }
+
+    /* ── DESKTOP HERO ──────────────────────────────────────── */
+    @media (min-width: 900px) {
+      #hero {
+        flex-direction: row;
+        align-items: stretch;
+        padding: 0;
+        text-align: left;
+        min-height: 100dvh;
+      }
+
+
+      .hero-content {
+        flex: 0 0 50%;
+        align-items: flex-start;
+        max-width: none;
+        padding: 80px clamp(40px,5vw,80px) 80px clamp(40px,6vw,100px);
+        justify-content: center;
+        gap: 28px;
+      }
+
+      .hero-wordmark .paradise,
+      .hero-wordmark .pops {
+        font-size: clamp(60px, 7vw, 88px);
+      }
+
+      .hero-tagline { font-size: 18px; max-width: 380px; }
+
+      .hero-img-mobile { display: none; }
+
+      .hero-img-desktop {
+        display: block;
+        flex: 0 0 50%;
+        position: relative;
+        overflow: hidden;
+      }
+      .hero-img-desktop img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center top;
+      }
+
+      .hero-cta-row {
+        flex-direction: row;
+        width: auto;
+        justify-content: flex-start;
+      }
+      .hero-cta-row .btn { width: auto; max-width: none; }
+
+      /* Scroll indicator still centred relative to full page */
+      .scroll-indicator { left: 25%; }
+    }
+
+    @media (min-width: 480px) and (max-width: 899px) {
+      .hero-cta-row { flex-direction: row; justify-content: center; }
+      .hero-cta-row .btn { width: auto; max-width: none; }
+    }
+
+
+    /* ═══════════════════════════════════════════════════════
+       SECTION 2 — WHAT WE DO
+    ═══════════════════════════════════════════════════════ */
+    #what-we-do {
+      background: var(--white);
+      padding: var(--pad-v) var(--pad-h);
+    }
+    .what-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 48px;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      align-items: center;
+    }
+    .what-text h2 {
+      font-family: var(--font-display); font-style: italic; font-weight: 400;
+      font-size: clamp(30px, 4.5vw, 46px);
+      color: var(--black); line-height: 1.25; margin-bottom: 20px;
+    }
+    .what-text p {
+      font-family: var(--font-body); font-size: 16px;
+      color: var(--body); line-height: 1.8; max-width: 46ch; margin-bottom: 14px;
+    }
+    .what-text p:last-child { margin-bottom: 0; }
+
+    .what-img .ratio-4-5 { border-radius: var(--radius-img); }
+
+    @media (min-width: 768px) {
+      .what-grid { grid-template-columns: 1fr 1fr; gap: 80px; }
+      .what-img  { order: 2; }
+      .what-text { order: 1; }
+    }
+
+
+    /* ═══════════════════════════════════════════════════════
+       SECTION 3 — THREE DRINKS
+    ═══════════════════════════════════════════════════════ */
+    #drinks {
+      background: var(--white);
+      padding: var(--pad-v) var(--pad-h);
+    }
+    .drinks-tinted {
+      background: #FFF8F4;
+      border-radius: 32px;
+      padding: clamp(48px, 6vw, 80px) clamp(24px, 4vw, 60px);
+      max-width: var(--max-w);
+      margin: 0 auto;
+    }
+    .drinks-heading {
+      text-align: center; margin-bottom: 48px;
+    }
+    .drinks-heading h2 {
+      font-family: var(--font-display); font-style: italic; font-weight: 400;
+      font-size: clamp(26px, 4vw, 42px);
+      color: var(--black); line-height: 1.2; margin-bottom: 10px;
+    }
+    .drinks-heading p { font-family: var(--font-body); font-size: 16px; color: var(--muted); }
+
+    .drinks-grid { display: grid; grid-template-columns: 1fr; gap: 24px; }
+    @media (min-width: 640px) { .drinks-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 900px) { .drinks-grid { grid-template-columns: repeat(3, 1fr); } }
+
+    .drink-card {
+      background: var(--white); border-radius: var(--radius-card); overflow: hidden;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .drink-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(0,0,0,0.09); }
+    .drink-card--orange { border: 1px solid #FF6B35; }
+    .drink-card--pink   { border: 1px solid #FF3D7F; }
+    .drink-card--teal   { border: 1px solid #00B4A6; }
+
+    .drink-card-body { padding: 22px 24px 26px; }
+    .drink-card-body h3 {
+      font-family: var(--font-display); font-style: italic;
+      font-size: 28px; line-height: 1.15; margin-bottom: 10px;
+    }
+    .drink-card-body p { font-family: var(--font-body); font-size: 15px; color: var(--body); line-height: 1.7; }
+
+
+    /* ═══════════════════════════════════════════════════════
+       SECTION 4 — HOW IT WORKS
+    ═══════════════════════════════════════════════════════ */
+    #how-it-works {
+      background: var(--black);
+      padding: var(--pad-v) var(--pad-h);
+    }
+    .how-heading { text-align: center; margin-bottom: clamp(44px, 6vw, 68px); }
+    .how-heading h2 {
+      font-family: var(--font-display); font-style: italic; font-weight: 400;
+      font-size: clamp(26px, 4vw, 42px); color: var(--white);
+    }
+
+    .steps-grid { display: grid; grid-template-columns: 1fr; gap: 40px; max-width: var(--max-w); margin: 0 auto; }
+    @media (min-width: 640px)  { .steps-grid { grid-template-columns: repeat(2, 1fr); gap: 48px; } }
+    @media (min-width: 1024px) { .steps-grid { grid-template-columns: repeat(4, 1fr); gap: 32px; } }
+
+    .step { position: relative; padding-top: 20px; }
+    .step-numeral {
+      position: absolute; top: -20px; left: -8px;
+      font-family: var(--font-display); font-style: italic;
+      font-size: 80px; color: var(--orange); opacity: 0.3;
+      line-height: 1; user-select: none; pointer-events: none;
+    }
+    .step-title {
+      font-family: var(--font-body); font-weight: 700; font-size: 18px;
+      color: var(--white); margin-bottom: 10px; position: relative; z-index: 1;
+    }
+    .step-body {
+      font-family: var(--font-body); font-size: 15px;
+      color: rgba(255,255,255,0.68); line-height: 1.7; position: relative; z-index: 1;
+    }
+
+
+    /* ═══════════════════════════════════════════════════════
+       SECTION 5 — WHO WE WORK WITH
+    ═══════════════════════════════════════════════════════ */
+    #who-we-work-with {
+      background: var(--white);
+      padding: var(--pad-v) var(--pad-h);
+    }
+    .who-heading h2 {
+      font-family: var(--font-display); font-style: italic; font-weight: 400;
+      font-size: clamp(26px, 4vw, 42px); color: var(--black); margin-bottom: 48px;
+    }
+    .who-cols { display: grid; grid-template-columns: 1fr; gap: 40px; max-width: var(--max-w); margin: 0 auto 64px; }
+    @media (min-width: 768px) { .who-cols { grid-template-columns: 1fr 1fr; gap: 64px; } }
+
+    .who-col h3 { font-family: var(--font-body); font-weight: 700; font-size: 20px; margin-bottom: 14px; }
+    .who-col p  { font-family: var(--font-body); font-size: 16px; color: var(--body); line-height: 1.75; max-width: 44ch; }
+
+    .who-img { max-width: var(--max-w); margin: 0 auto; border-radius: var(--radius-img); overflow: hidden; }
+    /* Show more of the top of the trio image — cups go tall */
+    .who-img .photo { object-position: center 20%; }
+
+
+    /* ═══════════════════════════════════════════════════════
+       SECTION 6 — GALLERY
+    ═══════════════════════════════════════════════════════ */
+    #gallery { overflow: hidden; }
+
+    .gallery-strip {
+      display: flex;
+      overflow-x: auto; scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch; scrollbar-width: none;
+    }
+    .gallery-strip::-webkit-scrollbar { display: none; }
+
+    @media (min-width: 900px) {
+      .gallery-strip { overflow-x: visible; display: grid; grid-template-columns: repeat(5, 1fr); }
+    }
+
+    .gallery-item {
+      flex: 0 0 72vw; scroll-snap-align: start;
+      position: relative; overflow: hidden;
+      transition: transform 0.3s ease; z-index: 0;
+    }
+    @media (min-width: 600px) { .gallery-item { flex: 0 0 50vw; } }
+    @media (min-width: 900px) { .gallery-item { flex: unset; } }
+    .gallery-item:hover { transform: scale(1.03); z-index: 10; }
+
+
+    /* ═══════════════════════════════════════════════════════
+       SECTION 7 — CONTACT
+    ═══════════════════════════════════════════════════════ */
+    #contact {
+      background: var(--orange);
+      padding: clamp(80px, 10vw, 120px) var(--pad-h);
+      text-align: center;
+    }
+    .contact-inner { max-width: 600px; margin: 0 auto; }
+    .contact-inner h2 {
+      font-family: var(--font-display); font-style: italic; font-weight: 400;
+      font-size: clamp(30px, 5vw, 50px); color: var(--white); line-height: 1.2; margin-bottom: 16px;
+    }
+    .contact-body {
+      font-family: var(--font-body); font-size: 16px;
+      color: rgba(255,255,255,0.85); line-height: 1.7; max-width: 460px; margin: 0 auto 40px;
+    }
+    .contact-quick {
+      display: flex; flex-direction: column; align-items: center; gap: 12px; margin-bottom: 40px;
+    }
+    @media (min-width: 480px) { .contact-quick { flex-direction: row; justify-content: center; } }
+    .contact-quick .btn { min-width: 190px; }
+
+    .contact-form { display: flex; flex-direction: column; gap: 16px; text-align: left; }
+    .form-field { display: flex; flex-direction: column; gap: 6px; }
+    .form-field label {
+      font-family: var(--font-body); font-size: 12px; font-weight: 700;
+      color: rgba(255,255,255,0.9); text-transform: uppercase; letter-spacing: 0.09em;
+    }
+    .form-field input,
+    .form-field textarea {
+      font-family: var(--font-body); font-size: 16px; color: var(--black);
+      background: var(--white); border: 2px solid transparent; border-radius: 8px;
+      padding: 14px 16px; width: 100%; min-height: 52px;
+      outline: none; transition: border-color 0.2s, box-shadow 0.2s; -webkit-appearance: none;
+    }
+    .form-field textarea { min-height: 112px; resize: vertical; }
+    .form-field input:focus,
+    .form-field textarea:focus {
+      border-color: var(--black);
+      box-shadow: 0 0 0 3px rgba(26,26,26,0.15);
+    }
+    .form-submit { margin-top: 8px; text-align: center; }
+    .form-submit .btn-dark { width: 100%; }
+    @media (min-width: 480px) { .form-submit .btn-dark { width: auto; } }
+
+    .form-success {
+      display: none; font-family: var(--font-body); font-size: 16px;
+      color: var(--white); background: rgba(0,0,0,0.18);
+      border-radius: 8px; padding: 16px 20px; margin-top: 16px; text-align: center;
+    }
+    .form-success.visible { display: block; }
+
+    .contact-email {
+      font-family: var(--font-body); font-size: 14px;
+      color: rgba(255,255,255,0.58); margin-top: 24px;
+    }
+    .contact-email a { color: rgba(255,255,255,0.82); text-decoration: underline; text-underline-offset: 3px; }
+    .contact-email a:hover { color: var(--white); }
+
+
+    /* ═══════════════════════════════════════════════════════
+       FOOTER
+    ═══════════════════════════════════════════════════════ */
+    footer { background: var(--black); padding: 48px var(--pad-h); }
+    .footer-inner {
+      max-width: var(--max-w); margin: 0 auto;
+      display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center;
+    }
+    .footer-logo { font-family: var(--font-body); font-weight: 700; font-size: 18px; color: var(--white); letter-spacing: 0.1em; }
+    .footer-tagline { font-family: var(--font-body); font-size: 13px; color: var(--muted); }
+
+    .footer-social { display: flex; gap: 10px; align-items: center; }
+    .footer-social a {
+      display: flex; align-items: center; justify-content: center;
+      width: 44px; height: 44px; border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.18); color: rgba(255,255,255,0.55);
+      transition: color 0.2s, border-color 0.2s, background 0.2s;
+    }
+    .footer-social a:hover { color: var(--white); border-color: rgba(255,255,255,0.5); }
+    .footer-social a.whatsapp:hover  { background: #25D366; border-color: #25D366; }
+    .footer-social a.instagram:hover { background: var(--pink); border-color: var(--pink); }
+    .footer-social a.tiktok:hover    { background: #2b2b2b; border-color: #69C9D0; }
+    .footer-social a:focus-visible   { outline: 2px solid var(--yellow); outline-offset: 3px; }
+
+    .footer-copy { font-family: var(--font-body); font-size: 12px; color: #555; }
+
+    /* ─── MOBILE FULL-WIDTH BUTTONS ──────────────────────── */
+    @media (max-width: 479px) {
+      .btn  { width: 100%; }
+      .hero-content { max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <main id="main-content">
+
+    <!-- ═══════════════════════════════════════════════════
+         HERO
+    ═══════════════════════════════════════════════════ -->
+    <header id="hero" role="banner">
+
+      <!-- Falling fruit & ingredient rain — purely decorative -->
+      <!-- 🌺 is used to represent dragon fruit (no standard emoji exists) -->
+      <span class="hero-emoji ef-01" aria-hidden="true">🥭</span>
+      <span class="hero-emoji ef-02" aria-hidden="true">🍓</span>
+      <span class="hero-emoji ef-03" aria-hidden="true">🍋</span>
+      <span class="hero-emoji ef-04" aria-hidden="true">🍍</span>
+      <span class="hero-emoji ef-05" aria-hidden="true">🥝</span>
+      <span class="hero-emoji ef-06" aria-hidden="true">🧊</span>
+      <span class="hero-emoji ef-07" aria-hidden="true">🍹</span>
+      <span class="hero-emoji ef-08" aria-hidden="true">🍑</span>
+      <span class="hero-emoji ef-09" aria-hidden="true">🌺</span>
+      <span class="hero-emoji ef-10" aria-hidden="true">🥭</span>
+      <span class="hero-emoji ef-11" aria-hidden="true">🍋</span>
+      <span class="hero-emoji ef-12" aria-hidden="true">🍓</span>
+      <span class="hero-emoji ef-13" aria-hidden="true">🍍</span>
+      <span class="hero-emoji ef-14" aria-hidden="true">🧊</span>
+      <span class="hero-emoji ef-15" aria-hidden="true">🥝</span>
+      <span class="hero-emoji ef-16" aria-hidden="true">🍹</span>
+      <span class="hero-emoji ef-17" aria-hidden="true">🥭</span>
+      <span class="hero-emoji ef-18" aria-hidden="true">🍋</span>
+      <span class="hero-emoji ef-19" aria-hidden="true">🍓</span>
+      <span class="hero-emoji ef-20" aria-hidden="true">🍑</span>
+      <span class="hero-emoji ef-21" aria-hidden="true">🧊</span>
+      <span class="hero-emoji ef-22" aria-hidden="true">🌺</span>
+
+      <!-- Text + CTA — left on desktop, centred on mobile -->
+      <div class="hero-content stagger">
+
+        <div class="hero-wordmark">
+          <span class="paradise">PARADISE</span>
+          <span class="pops">POPS</span>
+        </div>
+
+        <p class="hero-subtitle">Fresh Lemonade &amp; Artisan Ice Pops</p>
+
+        <p class="hero-tagline">Served at your wedding &amp; events in West Yorkshire</p>
+
+        <!-- Mobile-only image (natural dimensions, no crop) -->
+        <div class="hero-img-mobile">
+          <img
+            src="hero-drink-amber.jpg"
+            alt="Tropical Sunset — a tall cup of deep amber peach and mango lemonade, ice cold"
+            loading="eager"
+          />
+        </div>
+
+        <div class="hero-cta-row">
+          <a href="#contact" class="btn btn-light">Get in touch</a>
+          <a href="https://wa.me/44740482168" class="btn btn-whatsapp" target="_blank" rel="noopener noreferrer" aria-label="Message Paradise Pops on WhatsApp">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            WhatsApp us
+          </a>
+        </div>
+
+      </div>
+
+      <!-- Desktop-only image panel — full height, no cropping visible -->
+      <div class="hero-img-desktop" aria-hidden="true">
+        <img
+          src="hero-drink-amber.jpg"
+          alt=""
+          loading="eager"
+        />
+      </div>
+
+      <div class="scroll-indicator" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 5v14M5 12l7 7 7-7"/>
+        </svg>
+      </div>
+
+    </header>
+
+
+    <!-- ═══════════════════════════════════════════════════
+         WHAT WE DO
+    ═══════════════════════════════════════════════════ -->
+    <section id="what-we-do" aria-labelledby="what-heading">
+      <div class="what-grid">
+
+        <div class="what-text reveal">
+          <span class="label-tag">The experience</span>
+          <h2 id="what-heading">Your guests' first moment should be unforgettable</h2>
+          <p>We arrive before your guests, build the station, and make it look stunning. Then we serve three fresh fruit lemonades — each one topped with a handcrafted ice lolly. Guests smile. Phones come out. The day feels special before it's even started.</p>
+          <p>We handle everything. You just turn up.</p>
+        </div>
+
+        <div class="what-img reveal">
+          <div class="ratio-4-5">
+            <img
+              src="lolly-coconut-pineapple.jpg"
+              alt="A handcrafted coconut pineapple ice lolly — pale ivory and creamy with golden pineapple swirls"
+              class="photo photo-top"
+              loading="lazy"
+            />
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════════════════
+         THREE DRINKS
+    ═══════════════════════════════════════════════════ -->
+    <section id="drinks" aria-labelledby="drinks-heading">
+      <div class="drinks-tinted">
+
+        <div class="drinks-heading reveal">
+          <h2 id="drinks-heading">Three flavours. One gorgeous station.</h2>
+          <p>Guests choose their favourite on arrival. All three are served at once.</p>
+        </div>
+
+        <div class="drinks-grid stagger" role="list">
+
+          <article class="drink-card drink-card--orange" role="listitem">
+            <div class="ratio-1-1">
+              <img src="drink-tropical-sunset.jpg" alt="Tropical Sunset — deep amber-orange peach and mango lemonade in a tall clear cup" class="photo photo-top" loading="lazy" />
+            </div>
+            <div class="drink-card-body">
+              <h3 style="color:var(--orange)">Tropical Sunset</h3>
+              <p>Ripe peach and mango in fresh lemonade. Sweet, tropical, and the colour of a golden hour sky. Comes with a handmade mango ice lolly.</p>
+            </div>
+          </article>
+
+          <article class="drink-card drink-card--pink" role="listitem">
+            <div class="ratio-1-1">
+              <img src="drink-pink-paradise.jpg" alt="Pink Paradise — vivid neon-magenta strawberry and dragonfruit lemonade in a tall clear cup" class="photo photo-top" loading="lazy" />
+            </div>
+            <div class="drink-card-body">
+              <h3 style="color:var(--pink)">Pink Paradise</h3>
+              <p>Crushed strawberries and dragonfruit in fresh lemonade. Vivid, zingy, and impossible not to photograph. Comes with a kiwi strawberry ice lolly.</p>
+            </div>
+          </article>
+
+          <article class="drink-card drink-card--teal" role="listitem">
+            <div class="ratio-1-1">
+              <img src="drink-island-escape.jpg" alt="Island Escape — bright teal-green pineapple and lime lemonade in a tall clear cup" class="photo photo-top" loading="lazy" />
+            </div>
+            <div class="drink-card-body">
+              <h3 style="color:var(--teal)">Island Escape</h3>
+              <p>Fresh pineapple and lime in a lemonade base. Light, sparkling, and refreshing. Comes with a creamy coconut pineapple ice lolly.</p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════════════════
+         HOW IT WORKS
+    ═══════════════════════════════════════════════════ -->
+    <section id="how-it-works" aria-labelledby="how-heading">
+      <div class="container">
+
+        <div class="how-heading reveal">
+          <h2 id="how-heading">On the day, we've got it.</h2>
+        </div>
+
+        <ol class="steps-grid stagger" style="list-style:none">
+
+          <li class="step">
+            <span class="step-numeral" aria-hidden="true">1</span>
+            <h3 class="step-title">We arrive first</h3>
+            <p class="step-body">60 to 90 minutes before your guests. Station built, styled, and looking exactly right.</p>
+          </li>
+
+          <li class="step">
+            <span class="step-numeral" aria-hidden="true">2</span>
+            <h3 class="step-title">Guests arrive</h3>
+            <p class="step-body">They pick their flavour. Each drink is poured and in hand in under 15 seconds.</p>
+          </li>
+
+          <li class="step">
+            <span class="step-numeral" aria-hidden="true">3</span>
+            <h3 class="step-title">The lolly moment</h3>
+            <p class="step-body">The lolly goes in. Guests smile, phones come out. It's a memorable moment.</p>
+          </li>
+
+          <li class="step">
+            <span class="step-numeral" aria-hidden="true">4</span>
+            <h3 class="step-title">We handle the rest</h3>
+            <p class="step-body">We restock, keep everything looking beautiful, and clear up completely. You won't think about us once.</p>
+          </li>
+
+        </ol>
+      </div>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════════════════
+         WHO WE WORK WITH
+    ═══════════════════════════════════════════════════ -->
+    <section id="who-we-work-with" aria-labelledby="who-heading">
+
+      <div class="who-heading container">
+        <h2 id="who-heading">Perfect for</h2>
+      </div>
+
+      <div class="who-cols container">
+
+        <div class="who-col reveal">
+          <h3 style="color:var(--orange)">Couples</h3>
+          <p>Want your wedding arrival to feel genuinely different? Colourful, joyful, and the kind of thing guests talk about for weeks. We work across West Yorkshire — Leeds, Bradford, Harrogate, Wakefield, and beyond.</p>
+        </div>
+
+        <div class="who-col reveal">
+          <h3 style="color:var(--teal)">Planners &amp; venues</h3>
+          <p>We show up on time, set up without fuss, and leave your clients thrilled. Building a supplier list? We'd love to be on it. Ask us about our referral partnership.</p>
+        </div>
+
+      </div>
+
+      <div class="who-img container reveal">
+        <div class="ratio-16-9">
+          <img
+            src="drinks-trio-condensation.jpg"
+            alt="All three Paradise Pops drinks side by side — Tropical Sunset, Pink Paradise, and Island Escape — glistening with condensation"
+            class="photo"
+            style="object-position: center 15%"
+            loading="lazy"
+          />
+        </div>
+      </div>
+
+    </section>
+
+
+    <!-- ═══════════════════════════════════════════════════
+         GALLERY STRIP
+    ═══════════════════════════════════════════════════ -->
+    <section id="gallery" aria-label="Photo gallery">
+      <div class="gallery-strip" role="list">
+
+        <div class="gallery-item" role="listitem">
+          <div class="ratio-1-1">
+            <img src="gallery-pink-closeup.jpg" alt="Pink Paradise — vivid electric-pink strawberry and dragonfruit lemonade, close up" class="photo photo-top" loading="lazy" />
+          </div>
+        </div>
+
+        <div class="gallery-item" role="listitem">
+          <div class="ratio-1-1">
+            <img src="gallery-trio-overhead.jpg" alt="All three Paradise Pops drinks photographed overhead in a triangle on gingham cloth" class="photo" loading="lazy" />
+          </div>
+        </div>
+
+        <div class="gallery-item" role="listitem">
+          <div class="ratio-1-1">
+            <img src="gallery-lolly-mango.jpg" alt="A handmade mango ice lolly — vivid deep sunset-orange, frosty and glossy" class="photo photo-top" loading="lazy" />
+          </div>
+        </div>
+
+        <div class="gallery-item" role="listitem">
+          <div class="ratio-1-1">
+            <img src="gallery-lollies-overhead.jpg" alt="Three Paradise Pops ice lollies photographed overhead side by side — mango, kiwi strawberry, and coconut pineapple" class="photo" loading="lazy" />
+          </div>
+        </div>
+
+        <div class="gallery-item" role="listitem">
+          <div class="ratio-1-1">
+            <img src="gallery-teal-closeup.jpg" alt="Island Escape — bright teal pineapple and lime lemonade, close up" class="photo photo-top" loading="lazy" />
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════════════════
+         CONTACT
+    ═══════════════════════════════════════════════════ -->
+    <section id="contact" aria-labelledby="contact-heading">
+      <div class="contact-inner reveal">
+
+        <h2 id="contact-heading">Let's make your day unforgettable.</h2>
+        <p class="contact-body">Tell us your date, venue, and rough guest count. We'll come back to you within 24 hours.</p>
+
+        <div class="contact-quick">
+          <a href="https://wa.me/44740482168" class="btn btn-whatsapp" target="_blank" rel="noopener noreferrer" aria-label="Message Paradise Pops on WhatsApp">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Message on WhatsApp
+          </a>
+          <a href="mailto:hello@paradisepops.co.uk" class="btn btn-dark">Email us</a>
+        </div>
+
+        <form class="contact-form" id="contact-form" novalidate>
+
+          <div class="form-field">
+            <label for="field-name">Your name</label>
+            <input type="text" id="field-name" name="name" autocomplete="name" placeholder="Sarah &amp; James" required />
+          </div>
+
+          <div class="form-field">
+            <label for="field-date">Wedding date</label>
+            <input type="date" id="field-date" name="wedding_date" required />
+          </div>
+
+          <div class="form-field">
+            <label for="field-venue">Venue</label>
+            <input type="text" id="field-venue" name="venue" autocomplete="off" placeholder="The Grand, Leeds" />
+          </div>
+
+          <div class="form-field">
+            <label for="field-guests">Approximate guests</label>
+            <input type="number" id="field-guests" name="guest_count" min="1" max="999" placeholder="80" />
+          </div>
+
+          <div class="form-field">
+            <label for="field-message">Anything else</label>
+            <textarea id="field-message" name="message" rows="4" placeholder="Tell us a little about your day…"></textarea>
+          </div>
+
+          <div class="form-submit">
+            <button type="submit" class="btn btn-dark">Send message</button>
+          </div>
+
+          <div class="form-success" id="form-success" role="alert" aria-live="polite">
+            Thanks — we'll be in touch within 24 hours.
+          </div>
+
+        </form>
+
+        <p class="contact-email">Or email us at <a href="mailto:hello@paradisepops.co.uk">hello@paradisepops.co.uk</a></p>
+
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- ═══════════════════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════════════════ -->
+  <footer>
+    <div class="footer-inner">
+
+      <p class="footer-logo">PARADISE POPS</p>
+      <p class="footer-tagline">Luxury welcome drinks · West Yorkshire</p>
+
+      <nav class="footer-social" aria-label="Social media links">
+
+        <a href="https://www.instagram.com/paradisepopss" class="instagram" aria-label="Paradise Pops on Instagram" target="_blank" rel="noopener noreferrer">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+            <circle cx="12" cy="12" r="4"/>
+            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+          </svg>
+        </a>
+
+        <a href="https://www.tiktok.com/@paradisepopss" class="tiktok" aria-label="Paradise Pops on TikTok" target="_blank" rel="noopener noreferrer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+            <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.79 1.53V6.77a4.85 4.85 0 01-1.02-.08z"/>
+          </svg>
+        </a>
+
+        <a href="https://wa.me/44740482168" class="whatsapp" aria-label="Message Paradise Pops on WhatsApp" target="_blank" rel="noopener noreferrer">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+          </svg>
+        </a>
+
+      </nav>
+
+      <p class="footer-copy">© 2025 Paradise Pops. All rights reserved.</p>
+
+    </div>
+  </footer>
+
+
+  <script>
+    // ── Scroll reveal ──────────────────────────────────────
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -32px 0px' });
+
+    document.querySelectorAll('.reveal, .stagger').forEach(el => observer.observe(el));
+
+    // ── Contact form ───────────────────────────────────────
+    const form    = document.getElementById('contact-form');
+    const success = document.getElementById('form-success');
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const name = form.querySelector('#field-name');
+      if (!name.value.trim()) { name.focus(); return; }
+      success.classList.add('visible');
+      form.reset();
+      success.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+  </script>
+
+</body>
+</html>
